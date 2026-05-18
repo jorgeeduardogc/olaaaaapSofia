@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de QR</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: system-ui, -apple-system, sans-serif;
+            background: #F8F9FA;
+            color: #2C3E50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+        h1 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        p { font-size: 0.95rem; color: #8E9AAF; margin-bottom: 2rem; text-align: center; max-width: 400px; }
+        .input-group {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 2rem;
+            width: 100%;
+            max-width: 500px;
+        }
+        input {
+            flex: 1;
+            padding: 0.75rem 1rem;
+            border: 2px solid #E8E8E8;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            font-family: inherit;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        input:focus { border-color: #E8725C; }
+        button {
+            padding: 0.75rem 1.5rem;
+            background: #E8725C;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            white-space: nowrap;
+        }
+        button:hover { background: #D4613F; }
+        .qr-container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 24px rgba(44, 62, 80, 0.08);
+            text-align: center;
+        }
+        .qr-container img {
+            display: block;
+            margin: 0 auto 1rem;
+        }
+        .qr-container .hint {
+            font-size: 0.85rem;
+            color: #8E9AAF;
+        }
+        .note {
+            margin-top: 2rem;
+            padding: 1rem 1.5rem;
+            background: #FFF0E8;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: #556270;
+            max-width: 500px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <h1>Generador de Codigo QR</h1>
+    <p>Ingresa la URL de tu pagina desplegada en GitHub Pages para generar el codigo QR que vas a imprimir.</p>
+
+    <div class="input-group">
+        <input type="url" id="urlInput" placeholder="https://tuusuario.github.io/tu-repo/" value="">
+        <button id="generateBtn">Generar QR</button>
+    </div>
+
+    <div class="qr-container" id="qrResult" style="display: none;">
+        <img id="qrImage" src="" alt="QR Code">
+        <div class="hint">Haz clic derecho en la imagen &rarr; "Guardar imagen como..." para imprimirla</div>
+    </div>
+
+    <div class="note">
+        <strong>Pasos:</strong><br>
+        1. Despliega tu pagina en GitHub Pages<br>
+        2. Pega la URL aqui y genera el QR<br>
+        3. Guarda la imagen del QR e imprimela para incluir con las flores
+    </div>
+
+    <script>
+        var urlInput = document.getElementById('urlInput');
+        var generateBtn = document.getElementById('generateBtn');
+        var qrResult = document.getElementById('qrResult');
+        var qrImage = document.getElementById('qrImage');
+
+        generateBtn.addEventListener('click', function () {
+            var url = urlInput.value.trim();
+            if (!url) { urlInput.focus(); return; }
+            qrImage.src = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&data=' + encodeURIComponent(url);
+            qrResult.style.display = 'block';
+        });
+
+        urlInput.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter') generateBtn.click();
+        });
+    </script>
+</body>
+</html>
