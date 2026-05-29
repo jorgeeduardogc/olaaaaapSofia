@@ -812,10 +812,9 @@
                 <circle cx="27" cy="25" r="2.5" fill="#E8725C"/>
             </svg>
         </div>
-        <p class="expired-text">Esta carta ya no est&aacute; disponible</p>
-        <p class="expired-recover-link" id="recoverLink">&iquest;A&uacute;n quieres verla?</p>
-        <div class="expired-recover-form" id="recoverForm">
-            <input type="text" class="expired-recover-input" id="recoverInput" placeholder="Contrase&ntilde;a..." autocomplete="off" autocapitalize="off" spellcheck="false">
+        <p class="expired-text">Esta carta ya no est&aacute; disponible, solo ingresando la nueva contrase&ntilde;a</p>
+        <div class="expired-recover-form visible" id="recoverForm">
+            <input type="text" class="expired-recover-input" id="recoverInput" placeholder="Ingresa la nueva contrase&ntilde;a" autocomplete="off" autocapitalize="off" spellcheck="false">
             <div class="expired-recover-error" id="recoverError"></div>
             <button class="expired-recover-btn" id="recoverBtn">Entrar</button>
         </div>
@@ -953,23 +952,18 @@
         (function () {
             'use strict';
 
-            var EXPIRES = new Date('2026-05-29T23:59:59');
+            var EXPIRES = new Date('2026-05-29T00:00:00');
 
             if (new Date() > EXPIRES) {
                 document.getElementById('intro').style.display = 'none';
                 document.getElementById('security').style.display = 'none';
                 document.getElementById('expired').classList.add('visible');
 
-                document.getElementById('recoverLink').addEventListener('click', function () {
-                    this.style.display = 'none';
-                    document.getElementById('recoverForm').classList.add('visible');
-                    document.getElementById('recoverInput').focus();
-                });
-
                 document.getElementById('recoverBtn').addEventListener('click', tryRecover);
                 document.getElementById('recoverInput').addEventListener('keydown', function (e) {
                     if (e.key === 'Enter') tryRecover();
                 });
+                document.getElementById('recoverInput').focus();
 
                 createPetals();
                 return;
@@ -987,7 +981,7 @@
                 var btn = document.getElementById('recoverBtn');
                 var error = document.getElementById('recoverError');
                 var answer = normalizeAnswer(input.value);
-                var decryptWith = answer.indexOf('gay') !== -1 ? 'quegay' : (answer === 'migajero' ? 'quegay' : answer);
+                var decryptWith = answer === 'soymigajero' ? 'quegay' : (answer.indexOf('gay') !== -1 ? 'quegay' : (answer === 'migajero' ? 'quegay' : answer));
 
                 btn.textContent = '...';
                 btn.disabled = true;
@@ -1019,7 +1013,7 @@
                 var container = document.getElementById('letterContainer');
                 container.innerHTML = html;
 
-                var expiresDate = new Date('2026-05-29T23:59:59');
+                var expiresDate = new Date('2026-05-29T00:00:00');
                 var day = expiresDate.getDate();
                 var months = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
                 var monthName = months[expiresDate.getMonth()];
